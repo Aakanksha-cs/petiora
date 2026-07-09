@@ -1,0 +1,107 @@
+<div class="rescue-page">
+  <section class="top-banner">
+    <h1>🐾 Report an Animal in Need</h1>
+    <p>Your quick report can help save a life.</p>
+  </section>
+
+  <div class="rescue-grid">
+
+    <form class="card form-card" (submit)="submitReport($event)" novalidate>
+      <div class="card-head">
+        <h2>Report Details</h2>
+        <p class="muted">Fill these details — rescuers will act faster.</p>
+        <div class="report-id">Report ID: {{ reportId }}</div>
+      </div>
+
+      <div class="field">
+        <label>Short title</label>
+        <input type="text" [(ngModel)]="report.title" name="title" placeholder="Injured dog near bridge" required>
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea rows="4" [(ngModel)]="report.description" name="description" placeholder="Describe the situation…"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field small">
+          <label>Animal Type</label>
+          <select [(ngModel)]="report.animalType" name="animalType">
+            <option value="dog">Dog</option><option value="cat">Cat</option><option value="bird">Bird</option><option value="cow">Cow</option><option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field small">
+          <label>Condition</label>
+          <select [(ngModel)]="report.condition" name="condition">
+            <option value="injury">Injury</option><option value="sick">Sick</option><option value="lost">Lost/Found</option><option value="abandoned">Abandoned</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Urgency</label>
+        <div class="urgency-row">
+          <button type="button" class="chip" [class.active]="report.severity==='low'" (click)="report.severity='low'">Low</button>
+          <button type="button" class="chip" [class.active]="report.severity==='medium'" (click)="report.severity='medium'">Medium</button>
+          <button type="button" class="chip danger" [class.active]="report.severity==='high'" (click)="report.severity='high'">High</button>
+          <button type="button" class="chip critical" [class.active]="report.severity==='critical'" (click)="report.severity='critical'">Critical</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Contact (optional)</label>
+        <input type="tel" [(ngModel)]="report.contact" name="contact" placeholder="Phone or email">
+      </div>
+
+      <div class="field">
+        <label>Upload Photos / Video</label>
+        <div class="file-drop" (click)="fileInput.click()">
+          <input #fileInput type="file" multiple accept="image/*,video/*" hidden (change)="onFilesSelected($event)">
+          <div class="file-drop-inner">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L7 7h3v7h4V7h3z"/><path d="M5 20h14v2H5z"/></svg>
+            <div><strong>Drop or click to upload</strong><p class="muted small">Max 5 files</p></div>
+          </div>
+        </div>
+        <div class="thumbs" *ngIf="files.length">
+          <div class="thumb" *ngFor="let f of files; let i=index">
+            <img *ngIf="f.type.startsWith('image')" [src]="f.preview">
+            <div class="video-thumb" *ngIf="f.type.startsWith('video')"><span class="video-icon">▶</span></div>
+            <div class="thumb-meta"><span>{{ f.name }}</span><button type="button" class="remove" (click)="removeFile(i)">Remove</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Location</label>
+        <div class="loc-row">
+          <input type="text" [(ngModel)]="report.address" name="address" placeholder="Tap the map or detect location">
+          <button type="button" class="btn small" (click)="detectLocation()">Detect</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn primary">Submit Report</button>
+        <button class="btn ghost" type="button" (click)="resetForm()">Reset</button>
+      </div>
+    </form>
+
+    <aside class="side-card card">
+      <h3>Map Pin</h3>
+      <p class="muted small">Set the exact location. Vets will see this.</p>
+
+      <div id="report-map" class="map-placeholder">
+        <div *ngIf="!mapReady" class="map-loader"><div class="pulse"></div>Loading map…</div>
+      </div>
+
+
+    </aside>
+    <div class="quick-list">
+        <h4>Quick Help</h4>
+        <ul>
+          <li>Call nearest vet — <button class="link" (click)="callNearest()">Call</button></li>
+          <li>Share report — <button class="link" (click)="shareReport()">Share</button></li>
+          <li>First-aid tips — <button class="link" (click)="openFirstAid()">Tips</button></li>
+        </ul>
+      </div>
+  </div>
+</div>

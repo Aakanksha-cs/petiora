@@ -1,0 +1,81 @@
+<div class="profile-page min-h-screen flex items-center justify-center bg-gradient-to-b from-[#0F3A3F]/90 to-[#16494F]/90 text-white p-6">
+  <div class="card w-[760px] grid grid-cols-2 gap-8 p-8 rounded-2xl bg-[#11393C]/80 border border-teal-300/30">
+    <!-- Left: avatar + basics -->
+    <div class="left flex flex-col items-center">
+      <div class="avatar w-32 h-32 rounded-full bg-gradient-to-tr from-[#00eaff] to-[#4df6c9] flex items-center justify-center text-4xl font-bold text-[#002b2b]">
+        {{ user?.name?.split(' ')[0]?.charAt(0) || 'P' }}
+      </div>
+
+      <h2 class="mt-4 text-2xl font-bold">{{ user?.name }}</h2>
+      <div class="text-teal-200 mt-1">{{ user?.email }}</div>
+      <div class="mt-3 text-sm text-white/80">Role: <strong class="text-white">{{ user?.role }}</strong></div>
+      <div class="mt-1 text-sm text-white/80">Pet preference: <strong class="text-white">{{ user?.petPreference }}</strong></div>
+
+      <div class="mt-4 w-full flex flex-col gap-2">
+        <button class="btn-primary" (click)="editMode = !editMode">{{ editMode ? 'Cancel edit' : 'Edit profile' }}</button>
+        <button class="btn-ghost" (click)="updateLocation()">Update location</button>
+        <button class="btn-logout mt-2" (click)="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Right: details -->
+    <div class="right">
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold">About</h3>
+        <p class="text-white/80 mt-2">{{ user?.bio || 'No bio yet.' }}</p>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold">Contact</h3>
+        <p class="text-white/80 mt-2">Phone: <strong class="text-white">{{ user?.phone || 'Not provided' }}</strong></p>
+        <p class="text-white/80 mt-1">City: <strong class="text-white">{{ user?.city || 'Not provided' }}</strong></p>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold">Joined</h3>
+        <p class="text-white/80 mt-2">{{ user?.joinedAt ? (user.joinedAt | date:'medium') : 'Unknown' }}</p>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold">Live Location</h3>
+        <div class="text-white/80 mt-2">
+          <div *ngIf="user?.coords; else noLoc">
+            Latitude: {{ user.coords.lat }} <br/>
+            Longitude: {{ user.coords.lng }} <br/>
+            Accuracy: {{ user.coords.accuracy }} m <br/>
+            <a target="_blank" [href]="'https://www.google.com/maps?q=' + (user.coords.lat) + ',' + (user.coords.lng)" class="text-cyan-200 underline">Open in Google Maps</a>
+          </div>
+          <ng-template #noLoc>
+            <div class="text-white/60">Location not available. Click "Update location" to add.</div>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- Edit form -->
+      <div *ngIf="editMode" class="mt-2">
+        <h3 class="text-lg font-semibold">Edit profile</h3>
+        <div class="mt-3 grid grid-cols-1 gap-3">
+          <input [(ngModel)]="editName" class="input" placeholder="Full name" />
+          <input [(ngModel)]="editPhone" class="input" placeholder="Phone" />
+          <input [(ngModel)]="editCity" class="input" placeholder="City" />
+          <select [(ngModel)]="editRole" class="input">
+            <option>Volunteer</option>
+            <option>Member</option>
+            <option>Rescuer</option>
+            <option>Foster</option>
+          </select>
+          <select [(ngModel)]="editPetPref" class="input">
+            <option>Both</option>
+            <option>Dogs</option>
+            <option>Cats</option>
+          </select>
+          <textarea [(ngModel)]="editBio" class="input h-28" placeholder="Short bio"></textarea>
+          <div class="flex gap-3 mt-2">
+            <button class="btn-primary" (click)="saveChanges()">Save</button>
+            <button class="btn-ghost" (click)="editMode=false">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

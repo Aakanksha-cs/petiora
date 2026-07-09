@@ -1,0 +1,107 @@
+<div class="relative min-h-screen bg-gradient-to-b from-teal-50 via-teal-100 to-pink-50 flex flex-col items-center px-4 py-12">
+
+  <!-- Floating decorative paws -->
+  <img src="about/paw.jpeg" class="absolute w-16 top-10 left-10 animate-float opacity-20" />
+  <img src="about/paw.jpeg" class="absolute w-16 top-1/2 right-10 animate-float opacity-20" />
+  <img src="about/paw.jpeg" class="absolute w-16 bottom-20 left-1/3 animate-float opacity-20" />
+
+  <!-- MAIN WRAPPER -->
+  <div class="max-w-6xl w-full flex flex-col lg:flex-row gap-12 z-10">
+
+    <!-- LEFT: HERO + KPIs -->
+    <div class="flex-1 flex flex-col justify-center gap-6 text-center lg:text-left">
+      <h1 class="text-5xl font-bold text-teal-800">Support <span class="text-pink-500">Petiora</span></h1>
+      <p class="text-lg text-gray-700">Your kindness turns into life-saving help. Scan & donate ( every small act becomes hope. ) </p>
+
+      <!-- KPIs -->
+      <div class="flex flex-wrap gap-6 justify-center lg:justify-start mt-6">
+        <div class="text-center p-4 bg-white/50 backdrop-blur-md rounded-xl shadow hover:scale-105 transition">
+          <div class="text-3xl font-bold text-teal-900">1200+</div>
+          <div class="text-sm">Animals Helped</div>
+        </div>
+        <div class="text-center p-4 bg-white/50 backdrop-blur-md rounded-xl shadow hover:scale-105 transition">
+          <div class="text-3xl font-bold text-teal-900">350+</div>
+          <div class="text-sm">Emergency Cases</div>
+        </div>
+        <div class="text-center p-4 bg-white/50 backdrop-blur-md rounded-xl shadow hover:scale-105 transition">
+          <div class="text-3xl font-bold text-teal-900">200+</div>
+          <div class="text-sm">Volunteers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: QR + Donate -->
+    <div class="flex-1 flex flex-col items-center gap-6">
+
+      <!-- Glass QR card -->
+      <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-8 shadow-lg w-full max-w-sm relative hover:shadow-xl transition-all">
+        <div class="flex justify-between mb-4">
+          <div class="text-green-700 font-semibold text-sm">✔ UPI / Bank Verified</div>
+          <div class="bg-teal-500 text-white px-2 py-1 rounded text-xs font-semibold">Donation</div>
+        </div>
+
+        <img src="about/scanner.jpeg" alt="Donate QR" class="w-48 h-48 object-contain mx-auto mb-3 rounded-xl shadow-md" />
+<!--
+        <div class="mb-3">
+          <div class="text-sm font-medium">Scan QR to donate</div>
+          <small class="text-gray-700">Supports UPI / Pay apps. Works offline too.</small>
+        </div> -->
+
+        <!-- Preset buttons -->
+        <!-- <div class="flex flex-wrap justify-center gap-2 mb-3">
+          <button *ngFor="let a of presetAmounts" type="button"
+            (click)="selectAmount(a)"
+            [class.bg-teal-700]="donationAmount === a"
+            [class.text-white]="donationAmount === a"
+            class="border border-teal-700 rounded px-3 py-1 hover:bg-teal-700 hover:text-white transition">
+            ₹{{a}}
+          </button>
+        </div> -->
+
+        <!-- Custom + Donate -->
+        <!-- <div class="flex gap-2 justify-center mb-3">
+          <input type="number" min="1" placeholder="Custom amount (₹)" (input)="onCustomAmountInput($event)"
+            class="w-24 px-2 py-1 rounded border border-teal-700 text-center focus:outline-none focus:ring-2 focus:ring-teal-400" />
+          <button (click)="donateNow()" [disabled]="processing"
+            class="bg-teal-600 text-white px-4 py-2 rounded hover:bg-teal-700 transition disabled:opacity-50">
+            <span *ngIf="!processing">Donate</span>
+            <span *ngIf="processing">Processing…</span>
+          </button>
+        </div> -->
+
+        <div class="text-xs text-gray-800 mb-3"> Scan QR with your UPI app</div>
+
+        <!-- Success -->
+        <div *ngIf="donated" class="mt-4 relative text-center">
+          <div class="absolute top-[-40px] left-1/2 -translate-x-1/2 w-12 h-12 bg-[url('assets/heart.png')] bg-contain bg-no-repeat opacity-0 scale-0 transition-all duration-300"
+               [class.opacity-100]="showHearts" [class.scale-150]="showHearts"></div>
+          <div class="text-teal-800 font-semibold">Thank you! Donation received</div>
+          <div class="text-sm">Ref: <strong>{{ successTxId }}</strong></div>
+          <button (click)="reset()" class="mt-2 border border-teal-700 px-3 py-1 rounded hover:bg-teal-700 hover:text-white transition">Donate again</button>
+        </div>
+      </div>
+
+      <!-- Lottie animation -->
+      <div class="w-64 mt-6">
+        <lottie-player src="https://assets7.lottiefiles.com/packages/lf20_9k8tq0xk.json"
+                       background="transparent" speed="1" loop autoplay></lottie-player>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO / IMPACT SECTION -->
+  <section class="text-center mt-12 max-w-3xl">
+    <h3 class="text-2xl font-semibold text-teal-800 mb-4">Where your donation goes</h3>
+    <ul class="space-y-3 text-gray-700 text-lg">
+      <li>🐶 Medical care & emergency treatment</li>
+      <li>🥣 Food & shelter for rescued animals</li>
+      <li>🚑 Rescue pick-ups for urgent cases</li>
+      <li>🗺️ Tools & maps to find animals faster</li>
+    </ul>
+  </section>
+
+  <!-- THANK YOU FOOTER -->
+  <section class="text-center mt-8 mb-12 max-w-2xl">
+    <p class="text-lg font-medium text-gray-800">Every scan brings a tail closer to safety ❤️ — thank you for being kind.</p>
+  </section>
+</div>

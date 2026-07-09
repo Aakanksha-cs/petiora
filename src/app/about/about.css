@@ -1,0 +1,304 @@
+/* =========================
+   ROOT THEME
+========================= */
+:root {
+  --petiora-teal: #00a8a8;
+  --dark: #0f1f1f;
+  --grey: #6e7f81;
+  --radius: 20px;
+  --max-width: 1150px;
+
+  /* Section colors */
+  --s1: #f1fbfb;  /* soft mint */
+  --s2: #fff3ed;  /* peach pastel */
+  --s3: #f0f7ff;  /* light baby blue */
+  --s4: #fef8ff;  /* lavender tint */
+  --s5: #f8fff4;  /* soft green */
+  --s6: #f9f9f9;  /* grey white */
+  --s7: #eefdfa;  /* teal mist */
+}
+
+/* =========================
+   GLOBAL
+========================= */
+.about-wrapper {
+  font-family: "Poppins", "Inter", sans-serif;
+  color: var(--dark);
+  padding-bottom: 5rem;
+}
+
+/* Section base */
+.big-section {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 3rem auto;
+  padding: 4rem 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+  position: relative;
+}
+
+/* APPLY UNIQUE COLORS TO EACH SECTION */
+.big-section:nth-of-type(1) { background: var(--s1); }
+.big-section:nth-of-type(2) { background: var(--s2); }
+.big-section:nth-of-type(3) { background: var(--s3); }
+.big-section:nth-of-type(4) { background: var(--s4); }
+.big-section:nth-of-type(5) { background: var(--s5); }
+.big-section:nth-of-type(6) { background: var(--s6); }
+.big-section:nth-of-type(7) { background: var(--s7); }
+
+/* Subtle texture for premium feel */
+.big-section::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.04;
+  background:url("https://www.transparenttextures.com/patterns/cubes.png");
+  pointer-events:none;
+  border-radius:inherit;
+}
+
+/* Entrance animation */
+.fade-up {
+  opacity:0;
+  transform:translateY(40px);
+  animation:fadeUp 1s ease forwards;
+}
+@keyframes fadeUp {
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  background: linear-gradient(
+      rgba(0, 110, 110, 0.45),
+      rgba(0, 110, 110, 0.55)
+    ),
+    url("https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?auto=format&fit=crop&w=1500&q=80")
+    center/cover;
+  padding: 9rem 2rem;
+  text-align:center;
+  color:white;
+  border-radius:0 0 40px 40px;
+}
+
+.hero-title {
+  font-size:3.4rem;
+  font-weight:700;
+}
+.hero-title span { color:#d0fffa; }
+.hero-sub {
+  font-size:1.2rem;
+  max-width:750px;
+  margin:1.2rem auto 0;
+  opacity:.9;
+}
+
+/* =========================
+   TITLES
+========================= */
+/* Section Titles in Dark Green */
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+  position: relative;
+  color: #064e3b; /* Dark Green */
+}
+
+
+.section-title::after {
+  content:"";
+  width:65px;
+  height:4px;
+  border-radius:4px;
+  background:var(--petiora-teal);
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-10px;
+}
+
+/* =========================
+   TEXT
+========================= */
+.section-desc {
+  color:var(--grey);
+  font-size:1.1rem;
+  line-height:1.8;
+  max-width:850px;
+  margin:1.8rem auto 0;
+  text-align:center;
+}
+
+.highlight {
+  color: var(--petiora-teal);
+  font-weight:600;
+}
+
+/* =========================
+   INFO GRID
+========================= */
+.info-grid {
+  margin-top:3rem;
+  display:grid;
+  gap:2rem;
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+}
+
+.info-card {
+  background:white;
+  padding:2rem;
+  border-radius:var(--radius);
+  border:1px solid #e7e7e7;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition:.25s;
+}
+
+.info-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 14px 35px rgba(0,0,0,0.12);
+}
+
+.info-card h3 {
+  color:var(--petiora-teal);
+  margin-bottom:.5rem;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+.timeline-section {
+  border-left:none !important;
+}
+
+.timeline {
+  margin-top:2.5rem;
+  padding-left:2rem;
+  border-left:3px solid var(--petiora-teal);
+  display:flex;
+  flex-direction:column;
+  gap:2.5rem;
+}
+
+.timeline-item {
+  position:relative;
+  padding-left:.8rem;
+}
+
+.timeline-item::before {
+  content:"";
+  position:absolute;
+  left:-18px;
+  top:4px;
+  width:12px;
+  height:12px;
+  background:var(--petiora-teal);
+  border-radius:50%;
+}
+
+/* =========================
+   IMPACT
+========================= */
+.impact-box {
+  margin-top:2rem;
+  padding:2rem;
+  background:white;
+  border-radius:var(--radius);
+  border-left:6px solid var(--petiora-teal);
+  box-shadow:0 10px 30px rgba(0,0,0,0.07);
+}
+
+.impact-box p {
+  margin:.6rem 0;
+  color:var(--grey);
+  font-size:1.1rem;
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact-grid {
+  text-align:center;
+  display:grid;
+  gap:.8rem;
+  margin-top:2rem;
+}
+
+.contact-grid strong { color:var(--petiora-teal); }
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:720px) {
+  .hero-title { font-size:2.5rem; }
+  .section-title { text-align:center; }
+  .section-desc { text-align:center; }
+  .timeline { border-left:none; padding-left:0; }
+  .timeline-item::before { display:none; }
+}
+
+/* =========================
+   BEGINNING SECTION (TEXT + IMAGE)
+========================= */
+.our-beginning-section .beginning-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  position: relative;
+}
+
+.our-beginning-section .beginning-text {
+  flex: 1;
+  min-width: 280px;
+  z-index: 2;
+}
+
+.our-beginning-section .beginning-image {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.our-beginning-section .beginning-image img.ladoo-img {
+  max-width: 50%;
+  height: auto;
+  border-radius: 35px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+  border: 4px solid rgba(0, 168, 168, 0.3);
+  transform: translateY(0);
+  animation: floatLadoo 4s ease-in-out infinite;
+  clip-path: ellipse(90% 95% at 50% 50%); /* smooth soft ellipse curve */
+}
+
+/* Floating effect */
+@keyframes floatLadoo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .our-beginning-section .beginning-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .our-beginning-section .beginning-text {
+    margin-top: 1.5rem;
+  }
+
+  .our-beginning-section .beginning-image img.ladoo-img {
+    max-width: 80%;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  }
+}

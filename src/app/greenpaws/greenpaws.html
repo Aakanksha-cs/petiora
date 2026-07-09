@@ -1,0 +1,70 @@
+<!-- 🌿 HERO SECTION -->
+<div class="relative min-h-[80vh] bg-cover bg-center flex items-center justify-center text-center"
+  [ngStyle]="{ 'background-image': 'url(' + heroImage + ')' }">
+  <div class="absolute inset-0 bg-[#d9f7f3]/70 backdrop-blur-[2px]"></div>
+  <div class="relative z-10">
+    <h1 class="text-5xl md:text-6xl font-extrabold text-[#009c72] mb-6 font-[Playfair_Display]">GreenPaws 🌱</h1>
+    <p class="max-w-2xl mx-auto text-gray-700 text-lg md:text-xl">
+      Small paws, big impact — building a world where compassion meets sustainability.
+    </p>
+  </div>
+</div>
+
+<!-- ♻️ ECO TIPS -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-6 md:px-20">
+    <h2 class="text-4xl text-center text-[#009c72] font-[Playfair_Display] font-bold mb-10">Eco-Friendly Tips</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div *ngFor="let tip of ecoTips; let i = index" class="p-6 rounded-xl shadow-lg bg-[#f9fbfa]" data-aos="fade-up">
+        <div class="text-5xl mb-4">{{ tip.icon }}</div>
+        <h3 class="text-xl font-semibold text-[#009c72]">{{ tip.title }}</h3>
+        <p class="text-gray-600 mt-2" *ngIf="!tip.expanded">{{ tip.text | slice:0:70 }}...</p>
+        <p class="text-gray-600 mt-2" *ngIf="tip.expanded">{{ tip.text }}</p>
+        <button (click)="toggleTip(i)" class="mt-3 text-[#007e5d] hover:underline">
+          {{ tip.expanded ? 'Show Less' : 'Read More' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌍 AWARENESS STORIES -->
+<section class="py-20 bg-[#f1faf7]">
+  <div class="container mx-auto px-6 md:px-20 text-center">
+    <h2 class="text-4xl font-[Playfair_Display] font-bold text-[#009c72] mb-10">Awareness Stories</h2>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div *ngFor="let story of stories" class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition" data-aos="fade-up">
+        <img [src]="story.image" class="rounded-lg h-56 w-full object-cover mb-4" loading="lazy" />
+        <h3 class="text-xl font-semibold text-[#009c72] mb-2">{{ story.title }}</h3>
+        <p class="text-gray-600">{{ story.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 📅 EVENTS -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-6 md:px-20">
+    <h2 class="text-4xl text-center font-[Playfair_Display] font-bold text-[#009c72] mb-10">Volunteer & Events</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div *ngFor="let event of events" class="p-6 rounded-xl bg-[#f9fbfa] shadow-md hover:shadow-lg transition" data-aos="fade-up">
+        <div class="text-4xl mb-2">{{ event.icon }}</div>
+        <h3 class="text-xl font-semibold text-[#007e5d] mb-1">{{ event.title }}</h3>
+        <p class="text-gray-600">{{ event.date }} — {{ event.location }}</p>
+        <button class="mt-4 bg-[#00a985] text-white px-5 py-2 rounded-full hover:scale-105 transition-all">Join Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 💚 IMPACT STATS -->
+<section class="py-20 bg-[#f1faf7] text-center">
+  <h2 class="text-4xl font-[Playfair_Display] font-bold text-[#009c72] mb-10">Our Green Impact</h2>
+  <div class="grid md:grid-cols-4 gap-8 container mx-auto px-6 md:px-20">
+    <div *ngFor="let stat of stats" class="p-6 bg-white rounded-xl shadow-md" data-aos="zoom-in">
+      <div class="text-5xl mb-2">{{ stat.icon }}</div>
+      <h3 class="text-3xl font-bold text-[#007e5d]">{{ stat.value }}</h3>
+      <p class="text-gray-600 font-medium">{{ stat.label }}</p>
+    </div>
+  </div>
+</section>

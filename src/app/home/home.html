@@ -1,0 +1,200 @@
+<!-- 🌌 HERO SECTION — "AI + Compassion" -->
+
+<section
+  class="relative overflow-hidden text-white py-32"
+  style="background: radial-gradient(circle at top left, #0C2D33, #04171B 70%);"
+>
+  <!-- Floating Glow -->
+  <div class="absolute inset-0 opacity-30 bg-[url('/assets/patterns/paws.svg')] bg-[length:250px_250px] bg-center"></div>
+
+  <!-- Aurora effect -->
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-teal-400/20 via-sky-500/10 to-emerald-500/20 mix-blend-overlay blur-3xl"
+  ></div>
+
+  <div class="relative z-10 container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+    <!-- LEFT CONTENT -->
+    <div class="md:w-1/2 space-y-6 animate-fadeInUp">
+      <h1 class="text-6xl font-extrabold leading-tight">
+        <span class="text-teal-400">Petiora.ai</span><br />
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-teal-300 to-green-400">
+          The Future of Pet Intelligence
+        </span>
+      </h1>
+
+      <p class="text-gray-300 text-lg leading-relaxed max-w-lg">
+        Empowering every paw with care, compassion, and cutting-edge AI.
+        Discover how Petiora blends smart tech with love for animals.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-8">
+        <button
+          class="px-6 py-3 rounded-full bg-gradient-to-r from-teal-500 to-green-400 hover:from-green-400 hover:to-teal-500 text-white font-semibold shadow-lg hover:shadow-teal-500/40 transition transform hover:-translate-y-1"
+          (click)="goTo('vet')"
+        >
+          🩺 Analyze Pet Health
+        </button>
+        <button
+          class="px-6 py-3 rounded-full border border-teal-400 hover:bg-teal-500/20 text-teal-300 font-semibold transition transform hover:-translate-y-1"
+          (click)="goTo('adoption')"
+        >
+          🐕 Explore Adoptions
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGE (Futuristic Glass Card) -->
+    <div
+      class="md:w-1/2 mt-10 md:mt-0 relative flex justify-center animate-fadeIn"
+    >
+      <div
+        class="relative bg-white/10 backdrop-blur-lg rounded-[2rem] p-6 shadow-2xl border border-white/20 hover:scale-105 transition-transform duration-700"
+      >
+        <img
+          src="/pic/cool.jpg"
+          alt="Petiora Hero"
+          class="rounded-2xl w-[400px] md:w-[460px] shadow-xl"
+        />
+        <div
+          class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-gradient-to-r from-teal-500 to-green-400 px-6 py-3 rounded-full text-white text-sm font-semibold shadow-md"
+        >
+          ❤️ AI that Understands Pets
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⚡ FEATURE STRIP (Glass Cards) -->
+<section class="relative py-24 bg-[#F5FAFA]">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-4xl font-extrabold text-[#083C3F] mb-16">
+      One AI — Many Pawsibilities 🐾
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10">
+      <div
+        class="bg-white/60 backdrop-blur-xl p-10 rounded-3xl border border-gray-200 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition"
+      >
+        <img src="jsrandom/helthscan.png" class="w-16 mx-auto mb-4" />
+        <h3 class="text-xl font-bold text-[#094B4B]">AI Mood & Health Scan</h3>
+        <p class="text-gray-700 mt-2">
+          Upload your pet photo — our neural model reads mood & wellness in
+          seconds.
+        </p>
+      </div>
+
+      <div
+        class="bg-white/60 backdrop-blur-xl p-10 rounded-3xl border border-gray-200 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition"
+      >
+        <img src="jsrandom/alert.png" class="w-16 mx-auto mb-4" />
+        <h3 class="text-xl font-bold text-[#094B4B]">Smart Rescue Alerts</h3>
+        <p class="text-gray-700 mt-2">
+          Detect injured animals nearby, alert NGOs automatically with live
+          tracking.
+        </p>
+      </div>
+
+      <div
+        class="bg-white/60 backdrop-blur-xl p-10 rounded-3xl border border-gray-200 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition"
+      >
+        <img src="about/adopt and connect.png" class="w-16 mx-auto mb-4" />
+        <h3 class="text-xl font-bold text-[#094B4B]">Adopt & Connect</h3>
+        <p class="text-gray-700 mt-2">
+          Match rescued pets with loving families — powered by Petiora Match AI.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🤖 CHATBOT SECTION -->
+<section
+  class="py-24 bg-gradient-to-br from-[#E7FAF9] to-[#EAFBF4] relative overflow-hidden"
+>
+  <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+    <div class="md:w-1/2 mb-12 md:mb-0 relative">
+      <div
+        class="absolute -top-6 -left-6 w-72 h-72 bg-teal-400/30 rounded-full blur-3xl"
+      ></div>
+      <img
+        src="jsrandom/petioraibot.png"
+        alt="AI Chatbot"
+        class="relative w-96 mx-auto md:mx-0 drop-shadow-2xl"
+      />
+    </div>
+
+    <div class="md:w-1/2 text-center md:text-left space-y-6">
+      <h2 class="text-4xl font-bold text-[#083C3F]">
+        Petiora Chat — <span class="text-teal-600">Your 24/7 AI Vet</span>
+      </h2>
+      <p class="text-gray-700 text-lg">
+        Talk, ask, and get advice about diet, behavior, and health — all in one
+        smart conversation.
+      </p>
+      <button
+        class="px-8 py-3 rounded-full bg-gradient-to-r from-teal-500 to-sky-400 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition"
+        (click)="goTo('vet')"
+      >
+        💬 Talk to Petiora
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 GREENPAWS SECTION -->
+<section
+  class="py-24 text-center relative bg-[#F2FDF4] overflow-hidden"
+>
+  <div class="absolute inset-0 opacity-10 bg-[url('/assets/patterns/leaves.svg')] bg-repeat bg-[length:200px_200px]"></div>
+
+  <div class="relative z-10 container mx-auto px-6">
+    <h2 class="text-4xl font-extrabold mb-4 text-[#0C3A26]">
+      🌱 Go Green with <span class="text-green-700">GreenPaws</span>
+    </h2>
+    <p class="text-gray-600 max-w-2xl mx-auto mb-12">
+      Discover sustainable pet care products, eco-friendly toys, and a dashboard
+      that tracks your pet’s carbon pawprint.
+    </p>
+    <button
+      class="px-8 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+      (click)="goTo('greenpaws')"
+    >
+      🌎 Explore Green Mode
+    </button>
+  </div>
+</section>
+
+<!-- 🐶 ADOPTION SHOWCASE -->
+<section
+  class="py-24 bg-gradient-to-br from-[#BCE6FB] to-[#EAF2F7]"
+>
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-[#1B3A57]">
+      Adopt, Don’t Shop 💕
+    </h2>
+
+    <div class="grid md:grid-cols-4 sm:grid-cols-2 gap-10">
+      <div
+        *ngFor="let pet of pets"
+        class="bg-white/80 backdrop-blur-xl p-6 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition transform hover:scale-105"
+      >
+        <img
+          [src]="pet.image"
+          [alt]="pet.name"
+          class="rounded-2xl mb-4 object-cover w-full h-64 border border-[#7FC3FF]"
+        />
+        <h3 class="font-semibold text-lg mb-1 text-[#2C3E50]">
+          {{ pet.name }}
+        </h3>
+        <p class="text-gray-600 mb-4">{{ pet.age }} • {{ pet.breed }}</p>
+        <button
+          class="w-full py-3 rounded-full bg-gradient-to-r from-sky-500 to-teal-400 text-white font-semibold shadow-md hover:shadow-lg transition transform hover:scale-105"
+        >
+          🐾 Adopt Me
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+

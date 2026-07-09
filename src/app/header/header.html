@@ -1,0 +1,173 @@
+<header
+  class="fixed top-0 left-0 w-full z-[9999]
+  bg-gradient-to-r from-[#11393C]/90 via-[#16494F]/80 to-[#11393C]/90
+  backdrop-blur-xl border-b border-teal-400/20
+  shadow-[0_4px_25px_rgba(0,255,200,0.12)]">
+
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+
+    <!-- 🐾 Logo -->
+    <div
+      class="flex items-center gap-3 cursor-pointer group"
+      (click)="navigateWithPopup('/', 'catsss')"
+    >
+
+      <div class="relative w-10 h-10 flex items-center justify-center">
+
+        <div
+          class="absolute inset-0 bg-gradient-to-r
+          from-teal-300 to-emerald-200 blur-md opacity-70
+          group-hover:opacity-100 transition">
+        </div>
+
+        <img
+          src="about/image.png"
+          alt="Petiora Logo"
+          class="w-10 h-10 relative z-10 rounded-lg shadow-lg"
+        />
+
+      </div>
+
+      <h1
+        class="text-2xl md:text-3xl font-extrabold tracking-tight
+        text-transparent bg-clip-text
+        bg-gradient-to-r from-teal-300 via-cyan-200 to-green-200
+        drop-shadow-[0_0_15px_rgba(0,255,196,0.35)]"
+      >
+        Petiora<span class="text-teal-300">.ai</span>
+      </h1>
+
+    </div>
+
+    <!-- 🌐 Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-teal-100">
+
+      <a (click)="navigateWithPopup('/', 'catsss')" class="hover:text-teal-300 cursor-pointer">Home</a>
+      <a (click)="navigateWithPopup('/rescue','dog')" class="hover:text-teal-300 cursor-pointer">Help me</a>
+      <a (click)="navigateWithPopup('/vet','dog')" class="hover:text-teal-300 cursor-pointer">Petiora.ai</a>
+      <a (click)="navigateWithPopup('/adoption','bunny')" class="hover:text-teal-300 cursor-pointer">Adoption</a>
+      <a (click)="navigateWithPopup('/donation','parrot')" class="hover:text-teal-300 cursor-pointer">Donation</a>
+      <a (click)="navigateWithPopup('/greenpaws','turtle')" class="hover:text-teal-300 cursor-pointer">GreenPaws</a>
+      <a (click)="navigateWithPopup('/about','parrot')" class="hover:text-teal-300 cursor-pointer">About</a>
+
+      <!-- LOGIN BUTTON -->
+      <button
+        *ngIf="!user"
+        (click)="openAuthModal()"
+        class="ml-3 px-4 py-2 rounded-lg
+        bg-teal-200 text-teal-900 font-semibold
+        hover:bg-teal-300 transition">
+        Login / Signup
+      </button>
+
+      <!-- USER DROPDOWN -->
+      <div *ngIf="user" class="relative">
+
+        <div
+          (click)="toggleDropdown()"
+          class="flex items-center gap-2 cursor-pointer">
+
+          <div
+            class="w-8 h-8 rounded-full bg-teal-300/30
+            border border-teal-400/40
+            flex items-center justify-center
+            text-teal-100 font-bold">
+
+            {{ user.name[0] | uppercase }}
+
+          </div>
+
+          <span class="text-teal-200">{{ user.name }}</span>
+
+        </div>
+
+        <!-- Dropdown -->
+        <div
+          *ngIf="dropdownOpen"
+          class="absolute right-0 mt-3 w-48
+          bg-[#0F3A3F] border border-teal-400/30
+          rounded-xl shadow-xl overflow-hidden">
+
+          <button
+            (click)="goToProfile()"
+            class="block w-full text-left px-4 py-2 text-teal-100 hover:bg-teal-500/20">
+            My Profile
+          </button>
+
+          <button
+            (click)="updateLocation()"
+            class="block w-full text-left px-4 py-2 text-teal-100 hover:bg-teal-500/20">
+            Update Location
+          </button>
+
+          <button
+            (click)="logout()"
+            class="block w-full text-left px-4 py-2 text-red-300 hover:bg-red-400/20">
+            Logout
+          </button>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+    <!-- 📱 Mobile Menu Button -->
+    <button
+      class="md:hidden text-teal-200"
+      (click)="toggleMenu()">
+
+      <svg *ngIf="!menuOpen" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+
+      <svg *ngIf="menuOpen" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+
+    </button>
+
+  </div>
+
+  <!-- 📱 Mobile Navigation -->
+  <div
+    *ngIf="menuOpen"
+    class="md:hidden bg-[#0F3A3F] border-t border-teal-400/20">
+
+    <nav class="flex flex-col gap-4 px-6 py-4 text-teal-100 font-semibold">
+
+      <a (click)="navigateWithPopup('/','catsss'); closeMenu()">Home</a>
+      <a (click)="navigateWithPopup('/rescue','dog'); closeMenu()">Help me</a>
+      <a (click)="navigateWithPopup('/vet','dog'); closeMenu()">Petiora.ai</a>
+      <a (click)="navigateWithPopup('/adoption','bunny'); closeMenu()">Adoption</a>
+      <a (click)="navigateWithPopup('/donation','parrot'); closeMenu()">Donation</a>
+      <a (click)="navigateWithPopup('/greenpaws','turtle'); closeMenu()">GreenPaws</a>
+      <a (click)="navigateWithPopup('/about','parrot'); closeMenu()">About</a>
+
+      <button
+        *ngIf="!user"
+        (click)="openAuthModal()"
+        class="mt-3 px-4 py-2 rounded-lg bg-teal-300/20 border border-teal-300">
+        Login / Signup
+      </button>
+
+      <button
+        *ngIf="user"
+        (click)="logout(); closeMenu()"
+        class="mt-3 px-4 py-2 rounded-lg bg-red-500/20 border border-red-300 text-red-300">
+        Logout
+      </button>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<!-- AUTH MODAL -->
+<app-flip-auth
+  *ngIf="showAuthModal"
+  (closeAuth)="closeAuthModal()">
+</app-flip-auth>

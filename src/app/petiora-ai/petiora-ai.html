@@ -1,0 +1,52 @@
+<div class="chat-container">
+
+  <!-- Header -->
+  <div class="chat-header">Petiora AI 🐾</div>
+
+  <!-- Messages Area -->
+  <div class="chat-messages" #chatMessages>
+
+    <div *ngFor="let m of chat" [ngClass]="m.from">
+      <div class="message-text">{{ m.text }}</div>
+      <img *ngIf="m.imageUrl" [src]="m.imageUrl" class="thumb"/>
+    </div>
+
+    <!-- Optional: Bot typing indicator -->
+    <div *ngIf="botTyping" class="bot">
+      <div class="message-text">Typing<span class="dots">...</span></div>
+    </div>
+
+  </div>
+
+  <!-- Input Area -->
+  <div class="chat-input">
+
+  <input
+    type="text"
+    [(ngModel)]="message"
+    placeholder="Type your message..."
+    (keyup.enter)="send()"
+  />
+
+  <!-- 📷 Camera icon -->
+  <label for="fileInput" style="cursor:pointer; font-size:20px;">📷</label>
+
+  <!-- Hidden file input -->
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onFileChange($event)"
+    id="fileInput"
+    hidden
+  />
+
+  <button type="button" (click)="send()">Send</button>
+</div>
+
+  <!-- Image Preview -->
+  <div *ngIf="previewSrc" class="preview">
+    <div>Preview:</div>
+    <img [src]="previewSrc" class="thumb"/>
+  </div>
+
+</div>

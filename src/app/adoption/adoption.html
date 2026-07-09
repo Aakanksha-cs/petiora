@@ -1,0 +1,204 @@
+<!-- 🐾 ADOPTION PAGE WRAPPER -->
+<section class="adoption-page">
+
+  <!-- ENTRY ANIMATION -->
+  <div *ngIf="showEntryAnim" class="entry-overlay">
+    <div class="entry-card">
+      <div class="entry-paw"></div>
+      <h2>Welcome to Adopt Happiness 💛</h2>
+      <p class="muted">A few friends are wagging tails to meet you...</p>
+    </div>
+  </div>
+
+  <!-- FLOATING PAW BACKGROUND -->
+  <div class="paw-background" aria-hidden="true">
+    <div class="paw paw-1"></div>
+    <div class="paw paw-2"></div>
+    <div class="paw paw-3"></div>
+    <div class="paw paw-4"></div>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="adoption-header">
+    <div>
+      <h1>Adopt, Don’t Shop 💕</h1>
+      <p class="lead">Find your perfect buddy. Try our quick quiz or browse below.</p>
+    </div>
+
+    <div class="adoption-actions">
+      <input
+  #searchInput
+  type="text"
+  placeholder="Search by name, breed, age..."
+  (input)="onSearchChange($any($event.target).value)"
+  class="search-input"
+/>
+
+      <button class="btn primary" (click)="openQuiz()">Find Your Buddy (Quiz)</button>
+      <button class="btn ghost" (click)="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  <!-- 💫 FLOATING ADOPTION TIPS -->
+  <div class="adoption-tips animate-fade-in">
+    <p>💡 Tip: Adopting saves lives — your new friend could be waiting just around the corner.</p>
+  </div>
+
+  <!-- 🐕 PET GRID -->
+  <div class="cards-grid">
+    <div *ngFor="let pet of displayedPets" class="pet-card" [attr.data-personality]="pet.personality">
+      <div class="pet-media">
+        <img [src]="pet.image" [alt]="pet.name" />
+        <div class="card-badge">{{ pet.age }}</div>
+      </div>
+
+      <div class="pet-body">
+        <h3>{{ pet.name }}</h3>
+        <p class="muted">{{ pet.breed }} • {{ pet.personality | titlecase }}</p>
+        <div class="card-actions">
+          <button class="btn small" (click)="adoptPet(pet)">🐾 Adopt Me</button>
+          <button class="btn outline" (click)="showDetails(pet)">Details</button>
+        </div>
+      </div>
+
+      <!-- floating hearts -->
+      <div class="hearts" aria-hidden="true">
+        <span>❤</span><span>❤</span><span>❤</span>
+      </div>
+    </div>
+
+    <!-- IF NO RESULTS -->
+    <div *ngIf="displayedPets.length === 0" class="no-results">
+      <p>No pets found — try another search or reset filters.</p>
+    </div>
+  </div>
+
+  <!-- 🧠 QUIZ MODAL -->
+  <div *ngIf="showQuiz" class="quiz-modal">
+    <div class="quiz-box">
+      <h3>Quick Quiz — pick a vibe</h3>
+      <p class="muted">Which vibe fits your home best?</p>
+
+      <div class="quiz-options">
+        <button class="quiz-btn" (click)="choosePreference('calm')">Calm & Chill</button>
+        <button class="quiz-btn" (click)="choosePreference('playful')">Playful & Energetic</button>
+        <button class="quiz-btn" (click)="choosePreference('friendly')">Friendly & Social</button>
+        <button class="quiz-btn" (click)="choosePreference('shy')">Shy & Gentle</button>
+      </div>
+
+      <button class="btn ghost" (click)="showQuiz = false">Close</button>
+    </div>
+  </div>
+
+  <!-- 🐾 SUCCESS STORIES SECTION -->
+  <section class="success-stories">
+  <h2>Happy Tails 🐶🐱</h2>
+  <p class="muted">These adorable souls found their forever homes!</p>
+
+  <div class="stories-grid">
+    <div class="story-card" *ngFor="let story of adoptionStories">
+      <div class="story-img">
+        <img [src]="story.image" [alt]="story.name" />
+      </div>
+      <div class="story-info">
+        <h3>{{ story.name }}</h3>
+        <p class="muted">{{ story.message }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 🌟 MEET OUR HEROES SECTION -->
+  <section class="heroes">
+  <h2>Meet Our Heroes 🦸‍♀️</h2>
+  <p class="muted">Behind every rescue is someone who truly cares.</p>
+
+  <div class="hero-grid">
+    <div class="hero-card" *ngFor="let hero of volunteers">
+      <div class="hero-img">
+        <img [src]="hero.image" [alt]="hero.name" />
+      </div>
+      <div class="hero-info">
+        <h4>{{ hero.name }}</h4>
+        <p>{{ hero.role }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- 💞 FINAL CALL TO ACTION -->
+  <div class="cta-banner">
+    <h2>Every heart deserves a home 💛</h2>
+    <p>Be the reason a tail wags today — adopt or support our shelter drives!</p>
+    <button class="btn primary" (click)="openQuiz()">Find Your Match</button>
+  </div>
+
+</section>
+
+<!-- 🐾 PET DETAILS MODAL -->
+<div *ngIf="showDetailsModal && selectedPet" class="details-modal">
+  <div class="details-box animate-scale-in">
+    <button class="close-btn" (click)="closeDetails()">×</button>
+
+    <img
+      [src]="selectedPet.image"
+      [alt]="selectedPet.name"
+      class="details-img"
+    />
+
+    <h3>{{ selectedPet.name }}</h3>
+    <p class="muted">
+      {{ selectedPet.breed }} • {{ selectedPet.age }} •
+      {{ selectedPet.personality | titlecase }}
+    </p>
+
+    <hr />
+
+    <p class="contact-title">Adoption Help</p>
+    <p class="contact-name">{{ adoptionContact.name }}</p>
+    <p class="contact-phone">📞 +{{ adoptionContact.phone }}</p>
+
+    <div class="contact-actions">
+      <a
+        class="btn small primary"
+        [href]="'tel:' + adoptionContact.phone"
+      >
+        Call
+      </a>
+
+      <a
+        class="btn small outline"
+        target="_blank"
+        [href]="'https://wa.me/' + adoptionContact.phone + '?text=Hi! I am interested in adopting ' + selectedPet.name"
+      >
+        WhatsApp
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+<div *ngIf="showAdoptAlert" class="custom-alert-backdrop">
+  <div class="custom-alert-box">
+    <h3>🐾 Adoption Request</h3>
+
+    <p>
+      Interested in adopting <strong>{{ selectedPet?.name }}</strong>?
+    </p>
+
+    <p class="contact">
+      👤 <b>Petiora Adoption Team</b><br>
+      📞 +91 9876543210<br>
+      📧 petiora.adopt@gmail.com
+    </p>
+
+    <div class="actions">
+      <button class="btn primary" (click)="showAdoptAlert = false">
+        Got it 👍
+      </button>
+    </div>
+  </div>
+</div>

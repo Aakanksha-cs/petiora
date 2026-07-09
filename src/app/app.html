@@ -1,0 +1,59 @@
+<app-announcement-bar></app-announcement-bar>
+<app-header></app-header>
+<main class="pt-0">
+  <router-outlet></router-outlet>
+
+
+</main>
+<!-- Floating launcher -->
+<div class="chatbot-wrap" [class.open]="visible">
+  <button class="chat-launch" (click)="toggle()" aria-label="Open chat">
+    <svg class="paw-ico" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 13c-2.76 0-5 2.24-5 5 0 ..."></path></svg>
+    <span class="badge" *ngIf="!visible">Chat</span>
+  </button>
+
+  <!-- Chat window -->
+  <div class="chat-window" *ngIf="visible" role="dialog" aria-label="Petiora Chatbot">
+    <header class="chat-header">
+      <div>
+        <div class="title">Petiora — Buddy</div>
+        <div class="subtitle">Adoption & pet care assistant</div>
+      </div>
+      <div class="header-actions">
+        <button class="small ghost" (click)="clearHistory()" title="Clear chat">Clear</button>
+        <button class="small" (click)="toggle()" title="Close">✕</button>
+      </div>
+    </header>
+
+    <div class="messages" #messagesContainer>
+      <div *ngFor="let m of messages" class="msg" [ngClass]="{'bot': m.from==='bot', 'user': m.from==='user'}">
+        <div class="bubble">
+          <div *ngIf="m.text" class="text">{{ m.text }}</div>
+          <div *ngIf="m.image" class="image-card" (click)="openPetFromChat(m.image)">
+            <img [src]="m.image" alt="pet image" />
+          </div>
+          <div class="time">{{ m.time | date:'shortTime' }}</div>
+        </div>
+      </div>
+
+      <div class="typing" *ngIf="typing">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+
+    <footer class="chat-input">
+      <div class="quick-actions">
+        <button *ngFor="let q of quickActions" class="chip" (click)="quick(q)">{{ q }}</button>
+      </div>
+
+      <div class="input-row">
+        <input #textInput type="text" [(ngModel)]="input" (keydown.enter)="send()" placeholder="Say hi — try 'show calm pets'"/>
+        <button class="send" (click)="send()" aria-label="Send">Send</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+
+
+<app-footer></app-footer>

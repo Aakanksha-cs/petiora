@@ -1,0 +1,10 @@
+.profile-page { min-height: 100vh; }
+.card { border-radius: 20px; }
+.avatar { box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+.btn-primary {
+  background: linear-gradient(90deg,#00eaff,#4df6c9);
+  color: #002b2b; padding: 10px 12px; border-radius: 10px; font-weight:700;
+}
+.btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.06); padding:8px; border-radius:8px; color:#cfeee8; }
+.btn-logout { background: #ffb3c8; color:#000; padding:10px; border-radius:10px; font-weight:700; }
+.input { padding:10px; border-radius:8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.04); color:white; }

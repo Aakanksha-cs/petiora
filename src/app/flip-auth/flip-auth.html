@@ -1,0 +1,77 @@
+<!-- Full-screen modal (visual) -->
+<div class="auth-wrapper fixed inset-0 flex items-center justify-center z-50">
+  <!-- translucent backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-md" (click)="closeAuth.emit()"></div>
+
+  <!-- floating nature + paws (decorative) -->
+  <div class="absolute inset-0 pointer-events-none">
+    <span class="decor paw" style="top:8%; left:6%;">🐾</span>
+    <span class="decor leaf" style="top:22%; left:72%;">🍃</span>
+    <span class="decor paw" style="top:48%; left:42%;">🐾</span>
+    <span class="decor leaf" style="top:70%; left:26%;">🍃</span>
+  </div>
+
+  <!-- centered 3D flip card -->
+  <div class="modal-card relative w-96 h-[520px]">
+    <div class="flip-card w-full h-full" [class.flipped]="isFlipped">
+      <div class="flip-inner">
+
+        <!-- LOGIN FRONT -->
+        <div class="face front">
+          <h2 class="title">Sign In</h2>
+
+          <input [(ngModel)]="loginEmail" placeholder="Email" class="input" type="email" />
+          <input [(ngModel)]="loginPassword" placeholder="Password" class="input" type="password" />
+
+          <!-- ⭐ updated button -->
+          <button class="primary-btn" (click)="login()" [disabled]="saving">
+            {{ saving ? 'Please wait...' : 'Sign In' }}
+          </button>
+
+          <p class="small">New to Petiora?
+            <span class="link" (click)="toggle()">Create account</span>
+          </p>
+
+          <button class="ghost" (click)="closeAuth.emit()">Close</button>
+        </div>
+
+        <!-- SIGNUP BACK -->
+        <div class="face back">
+          <h2 class="title">Create Account</h2>
+
+          <input [(ngModel)]="signupName" placeholder="Full name" class="input" />
+          <input [(ngModel)]="signupEmail" placeholder="Email" class="input" type="email" />
+          <input [(ngModel)]="signupPassword" placeholder="Password" class="input" type="password" />
+          <input [(ngModel)]="signupPhone" placeholder="Phone (optional)" class="input" />
+
+          <select [(ngModel)]="signupRole" class="input">
+            <option>Volunteer</option>
+            <option>Member</option>
+            <option>Rescuer</option>
+            <option>Foster</option>
+          </select>
+
+          <select [(ngModel)]="signupPetPref" class="input">
+            <option>Both</option>
+            <option>Dogs</option>
+            <option>Cats</option>
+          </select>
+
+          <input [(ngModel)]="signupCity" placeholder="City (optional)" class="input" />
+          <textarea [(ngModel)]="signupBio" placeholder="Short bio (optional)" class="input h-20"></textarea>
+
+          <button class="primary-btn" (click)="signup()" [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Create Account' }}
+          </button>
+
+          <p class="small">Already registered?
+            <span class="link" (click)="toggle()">Sign in</span>
+          </p>
+
+          <button class="ghost" (click)="closeAuth.emit()">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

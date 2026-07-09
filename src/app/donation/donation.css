@@ -1,0 +1,19 @@
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+.qr-card img.qr-img {
+  border-radius: 1rem;
+}
+
+.qr-card:hover {
+  transform: translateY(-4px);
+  transition: transform 0.3s;
+}
+
+.lottie-player {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,92 @@
+/* Backdrop + wrapper */
+.auth-wrapper { z-index: 9999; }
+
+/* decorative */
+.decor { position: absolute; font-size: 26px; opacity: 0.65; transform: translateZ(0); }
+.paw { color: #9eeed1; }
+.leaf { color: #bff5d9; }
+
+/* card container */
+.modal-card { display: flex; align-items: center; justify-content: center; }
+
+/* 3D flip layout */
+.flip-card { width: 100%; height: 100%; perspective: 1200px; }
+.flip-inner { width: 100%; height: 100%; transition: transform .8s ease; transform-style: preserve-3d; position: relative; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+/* faces */
+.face { position: absolute; inset: 0; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px;
+  align-items: stretch; justify-content: center;
+  background: linear-gradient(180deg, rgba(17,57,60,0.86), rgba(16,54,56,0.78));
+  border: 1px solid rgba(77,246,201,0.08);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45); color: white; backface-visibility: hidden;
+}
+.back { transform: rotateY(180deg); }
+
+/* title */
+.title { text-align: center; font-size: 1.75rem; font-weight: 700;
+  background: linear-gradient(90deg,#00eaff,#4df6c9); -webkit-background-clip:text; color:transparent; margin-bottom: 6px; }
+
+/* inputs */
+.input { width: 100%; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(77,246,201,0.06); color: #e6fff9; outline: none; }
+.input:focus { box-shadow: 0 0 10px rgba(68,230,210,0.18); border-color: rgba(68,230,210,0.35); }
+
+/* buttons */
+.primary-btn { margin-top: 8px; padding: 12px; border-radius: 10px; background: linear-gradient(90deg,#00eaff,#4df6c9);
+  color: black; font-weight: 700; border: none; cursor: pointer; }
+.ghost { margin-top: 8px; background: transparent; color: #cdeee4; border: 1px dashed rgba(255,255,255,0.06); padding: 8px; border-radius: 8px; }
+
+/* small text */
+.small { text-align: center; color: #bfeee2; font-size: 0.9rem; }
+.link { color: #a8fff0; cursor: pointer; font-weight:600; }
+
+/* subtle float animation for decor */
+@keyframes floatDecor { 0%{ transform: translateY(0);} 50%{ transform: translateY(-12px);} 100%{ transform: translateY(0);} }
+.decor { animation: floatDecor 6s ease-in-out infinite; }
+/* Backdrop + wrapper */
+.auth-wrapper { z-index: 9999; }
+
+/* decorative */
+.decor { position: absolute; font-size: 26px; opacity: 0.65; transform: translateZ(0); }
+.paw { color: #9eeed1; }
+.leaf { color: #bff5d9; }
+
+/* card container */
+.modal-card { display: flex; align-items: center; justify-content: center; }
+
+/* 3D flip layout */
+.flip-card { width: 100%; height: 100%; perspective: 1200px; }
+.flip-inner { width: 100%; height: 100%; transition: transform .8s ease; transform-style: preserve-3d; position: relative; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+/* faces */
+.face { position: absolute; inset: 0; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px;
+  align-items: stretch; justify-content: center;
+  background: linear-gradient(180deg, rgba(17,57,60,0.86), rgba(16,54,56,0.78));
+  border: 1px solid rgba(77,246,201,0.08);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45); color: white; backface-visibility: hidden;
+}
+.back { transform: rotateY(180deg); }
+
+/* title */
+.title { text-align: center; font-size: 1.75rem; font-weight: 700;
+  background: linear-gradient(90deg,#00eaff,#4df6c9); -webkit-background-clip:text; color:transparent; margin-bottom: 6px; }
+
+/* inputs */
+.input { width: 100%; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(77,246,201,0.06); color: #e6fff9; outline: none; }
+.input:focus { box-shadow: 0 0 10px rgba(68,230,210,0.18); border-color: rgba(68,230,210,0.35); }
+
+/* buttons */
+.primary-btn { margin-top: 8px; padding: 12px; border-radius: 10px; background: linear-gradient(90deg,#00eaff,#4df6c9);
+  color: black; font-weight: 700; border: none; cursor: pointer; }
+.ghost { margin-top: 8px; background: transparent; color: #cdeee4; border: 1px dashed rgba(255,255,255,0.06); padding: 8px; border-radius: 8px; }
+
+/* small text */
+.small { text-align: center; color: #bfeee2; font-size: 0.9rem; }
+.link { color: #a8fff0; cursor: pointer; font-weight:600; }
+
+/* subtle float animation for decor */
+@keyframes floatDecor { 0%{ transform: translateY(0);} 50%{ transform: translateY(-12px);} 100%{ transform: translateY(0);} }
+.decor { animation: floatDecor 6s ease-in-out infinite; }

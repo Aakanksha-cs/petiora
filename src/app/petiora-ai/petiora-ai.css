@@ -1,0 +1,136 @@
+/* 🌈 Full screen center */
+.chat-container {
+  width: 100%;
+  max-width: 420px;
+  height: 90vh;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  background: #e6f2e6; /* soft green background */
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 🐾 Header */
+.chat-header {
+  background: linear-gradient(135deg, #2e7d32, #1b5e20); /* green gradient */
+  color: #fff;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid #145214;
+}
+
+/* 💬 Messages */
+.chat-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #dff0d8; /* light green messages area */
+}
+
+/* Common bubble */
+.user,
+.bot {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+/* User message */
+.user {
+  justify-content: flex-end;
+}
+
+.user .message-text {
+  background: #2e7d32; /* dark green bubble */
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+}
+
+/* Bot message */
+.bot {
+  justify-content: flex-start;
+}
+
+.bot .message-text {
+  background: #f0fff0; /* light green bubble */
+  color: #1b5e20;
+  border-radius: 18px 18px 18px 4px;
+  border: 1px solid #b2dfb2;
+}
+
+/* Text bubble */
+.message-text {
+  padding: 10px 14px;
+  max-width: 75%;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* 🖼 Image preview */
+.thumb {
+  max-width: 160px;
+  border-radius: 12px;
+  margin-top: 6px;
+  border: 1px solid #a5d6a7;
+}
+
+/* ⌨ Input area */
+.chat-input {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  background: #f0fff0;
+  border-top: 1px solid #b2dfb2;
+}
+
+.chat-input input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #a5d6a7;
+  outline: none;
+}
+
+.chat-input input[type="file"] {
+  display: none;
+}
+
+.chat-input button {
+  padding: 0 16px;
+  border-radius: 20px;
+  border: none;
+  background: #2e7d32; /* dark green button */
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  opacity: 0.9;
+}
+
+/* 🐾 Typing animation */
+.dots::after {
+  content: "";
+  animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  33% { content: "."; }
+  66% { content: ".."; }
+  100% { content: "..."; }
+}
+
+/* 🖼 Image preview box */
+.preview {
+  padding: 10px;
+  background: #e6f2e6;
+  border-top: 1px dashed #2e7d32;
+  text-align: center;
+}
